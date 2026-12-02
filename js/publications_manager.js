@@ -3,10 +3,25 @@
 // Array of publication objects
 const publications = [
     {
+        id: 'dove',
+        title: 'Deepfake Detection and Temporal Localization in HTTP Adaptive Streaming via Segment-Level Analysis',
+        authors: '<strong>Christian Coduri</strong>, Alessio Sacco, Guido Marchetto',
+        venue: 'ACM CoNEXT (Student Workshop)',
+        year: 2026,
+        description: 'DOVE analyzes buffered video segments in HTTP adaptive streaming to detect and temporally localize deepfake content, warning viewers before manipulated content is displayed.',
+        abstract: `The spread of deepfake videos poses growing challenges for online content authenticity. Existing detection methods typically process complete videos offline or analyze frames only as they are displayed, making them poorly suited to video-on-demand playback. We present DOVE, a user-side system that exploits buffered segments in HTTP-based adaptive streaming to detect and temporally localize deepfake content ahead of playback. For each buffered segment, DOVE extracts and analyzes one or more frames and associates the detection result with that segment. This look-ahead approach can flag manipulated content before it reaches the viewer, localize short manipulations, and identify fully manipulated videos early, without requiring cooperation from the streaming platform. Our prototype demonstrates the feasibility of integrating user-controlled deepfake analysis into adaptive video streaming.`,
+        abstractImage: {
+            src: 'files/img/research/DOVE.png',
+            alt: 'DOVE system for segment-level deepfake detection in HTTP adaptive streaming'
+        },
+        paperUrl: 'https://doi.org/10.1145/3843179.3858046',
+        additionalLinks: []
+    },
+    {
         id: 'imdguard',
         title: 'Formal Verification and Mitigation of Vulnerabilities in the IMDGuard Protocol',
         authors: '<strong>Christian Coduri</strong>, Alessio Sacco, Guido Marchetto, Riccardo Sisto',
-        venue: 'PerCom',
+        venue: 'PerCom (Telmed Workshop)',
         year: 2026,
         description: 'Formal analysis of IMDGuard reveals authentication weaknesses and proposes mitigations to secure IMD communications.',
         abstract: `IMDGuard is a proxy-based authentication protocol designed to secure communications between an Implantable Medical Device (IMD), a technology increasingly used in cardiac care, and its associated Programmer device through a wearable third-party mediator known as the Guardian. In this paper, we formally analyze the security of IMDGuard using the ProVerif verification tool and demonstrate that the protocol is vulnerable to multiple attacks. Our analysis confirms a known susceptibility to denial-of-service attacks and reveals a previously unreported flaw in the authentication mechanism between the Guardian and the Programmer. This vulnerability allows an adversary to impersonate the IMD, inject falsified telemetry data, and issue deceptive responses to legitimate Programmer commands, posing a serious risk to patient safety by potentially leading clinicians to make medical decisions based on compromised information. To mitigate this threat, we propose a remediation mechanism that enforces the mutual authentication process, thereby enhancing protocol resilience against impersonation attacks. The proposed improvements restore the intended security guarantees of IMDGuard, ensuring safer and more reliable communication in cardiac care applications.`,
@@ -22,7 +37,7 @@ const publications = [
         id: 'vc',
         title: 'A Framework for Secure Sharing of Medical Images Based on Visual Cryptography',
         authors: '<strong>Christian Coduri</strong>, Stelvio Cimato',
-        venue: 'COMPSAC',
+        venue: 'COMPSAC (ESAS Workshop)',
         year: 2025,
         description: 'A secure method for sharing and storing diagnostic exam results in DICOM format, utilizing steganography and visual cryptography to protect both metadata and pixel data.',
         abstract: `In the domain of medical data security, the confidentiality and integrity of diagnostic exam results is crucial. However, the use of DICOM files, the standard format for storing and sharing medical images like X-rays and MRIs, can pose security risks because they are not subject to encryption requirements. As a result, these files rely heavily on the security measures implemented within the healthcare institution's networks and databases, which are often inadequate in preventing unauthorized access, data tampering, or malicious injections. The goal of this paper is to propose a secure method for sharing and storing diagnostic exam results, ensuring the confidentiality of the information while safeguarding patient privacy. The proposed solution operates directly on DICOM files, utilizing steganography and visual secret sharing to protect and maintain the security of both metadata and pixel data.`,
@@ -98,8 +113,7 @@ window.addEventListener('DOMContentLoaded', function() {
                             '</div>' +
                         '</div>' +
                     '</div>' +
-                    '<hr class="my-3">' +
-                    '<p class="mb-2"><strong>Additional information:</strong> ' + publication.additionalInfo + '</p>' +
+                    (publication.additionalInfo ? '<hr class="my-3"><p class="mb-2"><strong>Additional information:</strong> ' + publication.additionalInfo + '</p>' : '') +
                     (additionalLinksHTML ? '<p>' + additionalLinksHTML + '</p>' : '') +
                 '</div>' +
             '</div>';
