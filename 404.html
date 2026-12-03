@@ -3,13 +3,11 @@
     <head>
         <meta charset="UTF-8">
         <title>Christian who? 404</title>
-        <link rel="icon" type="image/x-icon" href="files/img/icon.png" />
+        <link rel="icon" type="image/x-icon" href="/files/img/icon.png" />
 
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="An overview of Christian Coduri's academic research, technical projects, resume and contact information." />
         <meta name="author" content="Christian Coduri" />
-
-        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
 
         <style>
             * {
@@ -22,12 +20,15 @@
             body {
                 background-color: #132f4a;
                 display: flex;
-                height: 100vh;
+                min-height: 100vh;
+                min-height: 100svh;
+                position: relative;
+                padding-block: 3.75rem;
             }
 
             /* I. Containers */
             figure {
-                font-size: 6px;
+                font-size: min(6px, calc((100vw - 2rem) / 64));
                 margin: auto;
                 padding: 4em 0;
                 width: 64em;
@@ -50,7 +51,6 @@
             }
 
             figcaption span {
-                display: inline-block;
                 margin: 0 2em;
                 width: 4em;
                 height: 6em;
@@ -121,15 +121,17 @@
             }
 
             #back-home {
+                display: grid;
+                place-items: center;
                 color: #fff;
-                width: 20px;
-                margin: 15px;
-                right: 0;
-                bottom: 0;
+                width: 2.75rem;
+                height: 2.75rem;
+                right: 0.75rem;
+                bottom: 0.75rem;
                 position: absolute;
-                overflow: inherit;
-                cursor: pointer;
             }
+
+            #back-home svg { width: 1.25rem; height: 1.25rem; fill: currentColor; }
 
             #back-home:hover {
                 color: #a6c6ea;
@@ -176,7 +178,7 @@
             </figcaption>
         </figure>
 
-        <a href="/" aria-label="Return to the homepage"><i id="back-home" class="fa-solid fa-house-chimney" aria-hidden="true"></i></a>
+        <a id="back-home" href="/" aria-label="Return to the homepage"><svg aria-hidden="true"><use href="/files/img/icons.svg#house-chimney"></use></svg></a>
 
         <script>
             console.log("❌ Oops! 404 Error: Looks like the page you were searching for has gone on a vacation without leaving a forwarding address. Maybe it's off on an adventure through the digital cosmos. In the meantime, enjoy the unexpected detour!")

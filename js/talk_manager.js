@@ -19,46 +19,29 @@ const talks = [
     }
 ];
 
-window.addEventListener('DOMContentLoaded', function() {
+window.addEventListener('DOMContentLoaded', () => {
     const talkCards = document.getElementById('talk-cards');
 
-    talks.forEach(function(talk) {
-        const abstractId = talk.abstractId;
-        let buttonsHTML =
-            '<a class="btn btn-outline-secondary btn-sm btn-block mt-2 me-2" data-bs-toggle="collapse" href="#' + abstractId + '" role="button" aria-expanded="false" aria-controls="' + abstractId + '">' +
-                '<i class="fa-solid fa-file-lines me-2"></i>Abstract' +
-            '</a>';
-
-        if (talk.recordingUrl) {
-            buttonsHTML +=
-                '<a class="btn btn-secondary btn-sm btn-block mt-2 me-2" href="' + talk.recordingUrl + '" target="_blank" rel="noopener noreferrer">' +
-                    '<i class="fa-brands fa-youtube me-2"></i>Recording' +
-                '</a>';
-        }
-
-        if (talk.slidesUrl) {
-            buttonsHTML +=
-                '<a class="btn btn-secondary btn-sm btn-block mt-2 me-2" href="' + talk.slidesUrl + '" target="_blank" rel="noopener noreferrer">' +
-                    '<i class="fa-solid fa-file-powerpoint me-2"></i>Slides' +
-                '</a>';
-        }
-
-        const talkHTML =
-            '<div id="' + talk.id + '" class="card mb-3">' +
-                '<div class="card-body">' +
-                    '<small class="text-muted">' + talk.date + '</small>' +
-                    '<p class="mb-3"><a href="' + talk.eventUrl + '" target="_blank" rel="noopener noreferrer">' + talk.event + '</a></p>' +
-                    '<h5 class="card-title mt-3">' + talk.title + '</h5>' +
-                    '<p class="card-text">' + talk.description + '</p>' +
-                    '<p>' + buttonsHTML + '</p>' +
-                    '<div class="collapse mt-3" id="' + abstractId + '">' +
-                        '<div class="card card-body">' +
-                            '<p class="mb-0 card-text">' + talk.abstract + '</p>' +
-                        '</div>' +
-                    '</div>' +
-                '</div>' +
-            '</div>';
-
-        talkCards.insertAdjacentHTML('beforeend', talkHTML);
-    });
+    talkCards.innerHTML = talks.map(talk => `
+        <article class="entry" id="${talk.id}">
+            <div class="entry-meta">
+                <span class="entry-date">${talk.date}</span>
+                <a href="${talk.eventUrl}" target="_blank" rel="noopener noreferrer">${talk.event}</a>
+            </div>
+            <div class="entry-body">
+                <h3>${talk.title}</h3>
+                <p>${talk.description}</p>
+                <div class="entry-actions">
+                    <button class="entry-link abstract-toggle" type="button" aria-expanded="false" aria-controls="${talk.abstractId}">Abstract</button>
+                    ${talk.recordingUrl ? `<a class="entry-link" href="${talk.recordingUrl}" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true"><use href="files/img/icons.svg#youtube"></use></svg> Recording
+                    </a>` : ''}
+                    ${talk.slidesUrl ? `<a class="entry-link" href="${talk.slidesUrl}" target="_blank" rel="noopener noreferrer">
+                        <svg aria-hidden="true"><use href="files/img/icons.svg#file-powerpoint"></use></svg> Slides
+                    </a>` : ''}
+                </div>
+                <div class="abstract-body" id="${talk.abstractId}" hidden><p>${talk.abstract}</p></div>
+            </div>
+        </article>`
+    ).join('');
 });

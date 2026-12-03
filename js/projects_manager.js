@@ -32,72 +32,24 @@ const projects = [
     }
 ];
 
-window.addEventListener('DOMContentLoaded', function() {
-  const projectCards = document.getElementById('project-cards');
+window.addEventListener('DOMContentLoaded', () => {
+    const projectCards = document.getElementById('project-cards');
 
-  projects.forEach(function(project) {
-    let tagsHTML = '';
-    project.tags.forEach(function(tag) {
-      tagsHTML += '<span class="badge badge-pill bg-secondary">' + tag + '</span> ';
-    });
-
-    let cardHTML =
-      '<div class="card h-100 project-card">' +
-        '<div class="card-body d-flex flex-column">' +
-          '<h5 class="card-title py-2">' + project.title + '</h5>' +
-          '<p class="card-text">' + project.description + '</p>' +
-          '<div class="flex-grow-1"></div>' +
-          '<div class="row">' +
-            '<div class="col-auto">'
-
-                if (project.url_report) {
-                  cardHTML += '<a href="' + project.url_report + '" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-block mt-2"><i class="fa-solid fa-file-lines me-2" aria-hidden="true"></i>Report</a> ';
-                }
-
-                if (project.url_code) {
-                  cardHTML += '<a href="' + project.url_code + '" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm btn-block mt-2"><i class="fa-brands fa-github me-2" aria-hidden="true"></i>GitHub</a>';
-                }
-
-    cardHTML +=
-            '</div>' +
-          '</div>' +
-          '<hr>' +
-          '<div class="tags mt-auto">' + tagsHTML + '</div>' +
-        '</div>' +
-      '</div>';
-
-    const slideHTML = '<div class="swiper-slide">' + cardHTML + '</div>';
-    projectCards.insertAdjacentHTML('beforeend', slideHTML);
-  });
-
-  new Swiper('.my-projects-swiper', {
-    loop: true,
-    slidesPerGroup: 1,
-    autoplay: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {
-      delay: 3000,
-      disableOnInteraction: false,
-      pauseOnMouseEnter: true
-    },
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    breakpoints: {
-      1024: { 
-        slidesPerView: 3, 
-        spaceBetween: 24,
-        slidesPerGroup: 1
-      },
-      768: { 
-        slidesPerView: 2, 
-        spaceBetween: 16,
-        slidesPerGroup: 1
-      },
-      0: { 
-        slidesPerView: 1, 
-        spaceBetween: 8,
-        slidesPerGroup: 1
-      }
-    }
-  });
+    projectCards.innerHTML = projects.map(project => `
+        <article class="project-card">
+            <ul class="project-tags" aria-label="Project tags">
+                ${project.tags.map(tag => `<li>${tag}</li>`).join('')}
+            </ul>
+            <h3>${project.title}</h3>
+            <p>${project.description}</p>
+            <div class="entry-actions">
+                ${project.url_report ? `<a class="entry-link" href="${project.url_report}" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true"><use href="files/img/icons.svg#file-lines"></use></svg> Report
+                </a>` : ''}
+                ${project.url_code ? `<a class="entry-link" href="${project.url_code}" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true"><use href="files/img/icons.svg#github"></use></svg> GitHub
+                </a>` : ''}
+            </div>
+        </article>`
+    ).join('');
 });

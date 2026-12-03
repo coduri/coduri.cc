@@ -10,11 +10,9 @@
     <meta name="description" content="An overview of Christian Coduri's academic research, technical projects, publications and contact information." />
     <meta name="author" content="Christian Coduri" />
 
-    <script src="https://use.fontawesome.com/releases/v6.4.2/js/all.js" crossorigin="anonymous"></script>
-    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
-    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@700&amp;display=swap" rel="stylesheet" />
 </head>
 
 
@@ -22,197 +20,144 @@
 <body id="page-top">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<!-- Navigation-->
-<nav class="navbar navbar-expand-lg dark-bg text-uppercase fixed-top" id="mainNav">
-    <div class="container">
-        <a class="navbar-brand" href="#page-top">CC</a>
-        <button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-bars"></i>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#publications">Publications</a></li>
-                <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#talks">Talks</a></li>
-                <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#projects">Projects</a></li>
-                <li class="nav-item mx-0 mx-lg-1"><a class="nav-link py-3 px-0 px-lg-3 rounded" href="#about">About Me</a></li>
-            </ul>
-        </div>
+<nav class="site-nav" id="mainNav" aria-label="Main navigation">
+    <div class="site-shell nav-inner">
+        <a class="site-mark" href="#page-top" aria-label="Christian Coduri, back to top">CC</a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-links" hidden></button>
+        <ul class="site-links" id="site-links">
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#talks">Talks</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About Me</a></li>
+        </ul>
     </div>
 </nav>
 
-
-<!-- Masthead-->
-<header class="masthead bg-primary text-white text-center">
-    <div class="container">
-        <div class="row align-items-center gx-0">
-            <!-- Image column -->
-            <div class="col-md-4 order-1 order-md-2">
-                <img class="masthead-avatar" src="files/img/me.png" alt="It's me :)" draggable="false" />
+<header class="hero">
+    <div class="site-shell hero-inner">
+        <div class="hero-copy">
+            <h1>Christian Coduri</h1>
+            <div class="hero-details">
+                <p class="hero-role">PhD Candidate at <a href="https://www.polito.it/en" target="_blank" rel="noopener noreferrer">Politecnico di Torino</a></p>
+                <p class="hero-interests">
+                    <strong>Research interests:</strong>
+                    <em>AI Security · Multimedia Forensics · Medical Data Security</em>
+                </p>
             </div>
-
-            <!-- Text column -->
-            <div class="col-md-8 order-2 order-md-1 text-center">
-                <h1 class="masthead-heading mb-2">Christian Coduri</h1>
-
-                <div class="divider-custom divider-light my-3">
-                    <div class="divider-custom-line"></div>
-                </div>
-
-                <div class="masthead-intro mx-auto">
-                    <p class="lead mb-2">
-                        Cybersecurity Researcher and PhD student at <a href="https://www.polito.it/en" target="_blank" rel="noopener noreferrer" class="a2">Politecnico di Torino</a>
-                    </p>
-                    <p class="mb-3">
-                        <strong>Research interests:</strong> 
-                        <em>AI Security · Multimedia Forensics · Medical Data Security</em>
-                    </p>
-                </div>
-            </div>
+        </div>
+        <div class="portrait-frame">
+            <img src="files/img/me.png" width="500" height="500" alt="Christian Coduri" draggable="false" />
         </div>
     </div>
 </header>
 
 <main id="main-content" tabindex="-1">
-
-
-<!-- Publications Section-->
-<section class="page-section pb-0 mb-2" id="publications">
-    <div class="container">
-        <h2 class="page-section-heading text-center text-secondary mb-0">Publications</h2>
-        <p class="text-center">
-            [Full list of publications <a href="https://scholar.google.com/citations?user=RKGdlhQAAAAJ" target="_blank" rel="noopener noreferrer">here</a>]
-        </p>
-
-        <div class="divider-custom divider-secondary">
-            <div class="divider-custom-line"></div>
-        </div>
-  
-        <div id="publication-cards">
-            <!-- Publication cards will be injected here by JS -->
-        </div>
-    </div>
-</section>
-
-<!-- Talks Section -->
-<section class="page-section pb-0 mb-2" id="talks">
-    <div class="container">
-        <h2 class="page-section-heading text-center text-secondary mb-0">Talks</h2>
-        <div class="divider-custom divider-secondary">
-            <div class="divider-custom-line"></div>
-        </div>
-
-        <div id="talk-cards">
-            <!-- Talk cards will be injected here by JS -->
-        </div>
-    </div>
-</section>
-
-<section class="page-section mb-0" id="projects">
-    <div class="container">
-        <h2 class="page-section-heading text-center text-secondary mb-0">Projects</h2>
-        <div class="divider-custom divider-secondary">
-        <div class="divider-custom-line"></div>
-        </div>
-
-        <!-- Swiper container -->
-        <div class="swiper my-projects-swiper mt-4" role="region" aria-label="Selected projects">
-            <div class="swiper-wrapper" id="project-cards">
-                <!-- Slides will be injected here by JS -->
-            </div>
-
-            <div class="swiper-pagination"></div>
-        </div>
-    </div>
-</section>
-
-
-<!-- Resume Section-->
-<section class="page-section bg-primary text-white mb-0" id="about">
-    <div class="container">
-        <h2 class="page-section-heading text-center">About Me</h2>
-        <div class="divider-custom divider-light">
-            <div class="divider-custom-line"></div>
-        </div>
-
-        <div class="row justify-content-center">
-            <div class="col-lg-6 text-center">
-                <img id="resumeImage" src="files/img/showtime.gif" class="img-fluid rounded" alt="Animated illustration accompanying the CV link" loading="lazy" draggable="false">
-            </div>
-        </div>
-
-        <div class="row justify-content-center">
-            <div class="col-lg-6 text-center">
-                <a id="resumeButton" class="btn btn-lg btn-outline-light" href="resume.pdf" target="_blank" rel="noopener noreferrer">
-                    <i class="far fa-file-pdf me-2" aria-hidden="true"></i>
-                    View CV
+    <div class="site-shell">
+        <section class="content-section" id="publications">
+            <div class="section-header">
+                <h2>Publications</h2>
+                <a class="scholar-link" href="https://scholar.google.com/citations?user=RKGdlhQAAAAJ" target="_blank" rel="noopener noreferrer">
+                    Full list of publications <span aria-hidden="true">↗</span>
                 </a>
-                <p class="mt-2 text-white-70"><i>Last updated: December 2, 2026</i></p>
             </div>
-        </div>
+            <div class="publication-years" id="publication-cards"></div>
+        </section>
+
+        <section class="content-section" id="talks">
+            <div class="section-header"><h2>Talks</h2></div>
+            <div class="entry-list" id="talk-cards"></div>
+        </section>
+
+        <section class="content-section" id="projects">
+            <div class="section-header"><h2>Projects</h2></div>
+            <div class="project-grid" id="project-cards"></div>
+        </section>
+
+        <section class="content-section" id="about">
+            <div class="cv-panel">
+                <div class="cv-copy">
+                    <h2>About Me</h2>
+                    <p class="cv-bio">I studied Computer Systems and Networks Security for my bachelor’s and Cybersecurity Engineering for my master’s. I’m currently a PhD candidate at Politecnico di Torino.</p>
+                </div>
+                <div class="cv-media">
+                    <img id="resumeImage" src="files/img/showtime.gif" width="498" height="205" alt="Animated illustration accompanying the CV link" loading="lazy" draggable="false" />
+                </div>
+                <a id="resumeButton" class="entry-link cv-link" href="resume.pdf" target="_blank" rel="noopener noreferrer">
+                    <svg aria-hidden="true"><use href="files/img/icons.svg#file-pdf"></use></svg> View CV
+                </a>
+            </div>
+        </section>
     </div>
-</section>
 </main>
 
-
-<!-- Footer-->
-<footer class="footer text-center">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-4 mb-5 mb-lg-0">
-                <h4 class="text-uppercase mb-4">Location</h4>
-                <p class="lead mb-0">
-                    📍 Turin, Italy
-                </p>
+<footer class="site-footer">
+    <div class="site-shell">
+        <div class="footer-grid">
+            <div class="footer-location">
+                <h2>Location</h2>
+                <p><span aria-hidden="true">📍</span> Turin, Italy</p>
             </div>
-
-            <div class="col-lg-4 mb-5 mb-lg-0">
-                <h4 class="text-uppercase mb-4">Around the Web</h4>
-                <a class="btn btn-outline-light btn-social mx-1" href="https://www.polito.it/en/staff?p=christian.coduri" target="_blank" rel="noopener noreferrer" aria-label="Politecnico di Torino staff profile">
-                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
-                </a>
-                <a class="btn btn-outline-light btn-social mx-1" href="https://www.linkedin.com/in/christiancoduri/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
-                    <i class="fab fa-fw fa-linkedin-in" aria-hidden="true"></i>
-                </a>
-                <a class="btn btn-outline-light btn-social mx-1" href="https://github.com/coduri" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fab fa-fw fa-github" aria-hidden="true"></i>
-                </a>
-                <a class="btn btn-outline-light btn-social mx-1" href="https://www.youtube.com/c/GettheCookie" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel">
-                    <i class="fab fa-fw fa-youtube" aria-hidden="true"></i>
-                </a>
-                <a class="btn btn-outline-light btn-social mx-1" href="https://www.instagram.com/kodugram" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
-                    <i class="fab fa-fw fa-instagram" aria-hidden="true"></i>
-                </a>
+            <div>
+                <h2>Around the Web</h2>
+                <ul class="social-links">
+                    <li>
+                        <a href="https://www.polito.it/en/staff?p=christian.coduri" target="_blank" rel="noopener noreferrer" aria-label="Politecnico di Torino staff profile">
+                            <svg aria-hidden="true"><use href="files/img/icons.svg#briefcase"></use></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.linkedin.com/in/christiancoduri/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                            <svg aria-hidden="true"><use href="files/img/icons.svg#linkedin-in"></use></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/coduri" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                            <svg aria-hidden="true"><use href="files/img/icons.svg#github"></use></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.youtube.com/c/GettheCookie" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel">
+                            <svg aria-hidden="true"><use href="files/img/icons.svg#youtube"></use></svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/kodugram" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+                            <svg aria-hidden="true"><use href="files/img/icons.svg#instagram"></use></svg>
+                        </a>
+                    </li>
+                </ul>
             </div>
-
-            <div class="col-lg-4 mb-lg-0">
-                <h4 class="text-uppercase mb-4">Where I have been</h4>
-                <div class="text-center mt-4" role="img" aria-label="Countries visited: Italy, Switzerland, France, Spain, Austria, Slovakia, Czechia, Netherlands, Romania, Vatican City, Ireland, Germany, Belgium, Malta, Hungary, and Albania">🇮🇹 🇨🇭 🇫🇷 🇪🇸 🇦🇹 🇸🇰 🇨🇿 🇳🇱 🇷🇴 🇻🇦 🇮🇪 🇩🇪 🇧🇪 🇲🇹 🇭🇺 🇦🇱</div>
+            <div class="footer-travel">
+                <h2>Where I have been</h2>
+                <div class="travel-flags" role="img" aria-label="Countries visited: Italy, Switzerland, France, Spain, Austria, Slovakia, Czechia, Netherlands, Romania, Vatican City, Ireland, Germany, Belgium, Malta, Hungary, and Albania">
+                    <span>🇮🇹</span><span>🇨🇭</span><span>🇫🇷</span><span>🇪🇸</span>
+                    <span>🇦🇹</span><span>🇸🇰</span><span>🇨🇿</span><span>🇳🇱</span>
+                    <span>🇷🇴</span><span>🇻🇦</span><span>🇮🇪</span><span>🇩🇪</span>
+                    <span>🇧🇪</span><span>🇲🇹</span><span>🇭🇺</span><span>🇦🇱</span>
+                </div>
             </div>
+        </div>
+        <div class="footer-meta">
+            <p><small>Copyright &copy; Christian Coduri 2024 - 2026</small></p>
+            <p><small>Last updated: <time datetime="2026-12-03">December 3, 2026</time></small></p>
         </div>
     </div>
 </footer>
-
-<!-- Copyright -->
-<div class="dark-bg py-4 text-center text-white">
-    <div class="container"><small>Copyright &copy; Christian Coduri 2024 - 2026</small></div>
-</div>
-
-
-
-<!-- Third-party scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
 <!-- Component Scripts -->
 <script src="js/navbar_manager.js"></script>
 <script src="js/publications_manager.js"></script>
 <script src="js/talk_manager.js"></script>
 <script src="js/projects_manager.js"></script>
+<script src="js/abstracts.js"></script>
 
 <script>
     console.log("🔒 Heads up! Attention all code enthusiasts and potential copycats: While you're welcome to peek under the hood, remember, the full source code is available at https://github.com/coduri/coduri.cc. Happy coding!")
     
     document.getElementById('resumeButton').addEventListener('click', function() {
-        document.getElementById('resumeImage').src = 'files/img/over9000.gif';
+        const image = document.getElementById('resumeImage');
+        image.src = 'files/img/over9000.gif';
+        image.alt = 'Animated Over 9000 reaction';
     });
 </script>
 </body>

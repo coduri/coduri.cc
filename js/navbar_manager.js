@@ -1,54 +1,56 @@
-/*!
-* Start Bootstrap - Freelancer v7.0.7 (https://startbootstrap.com/theme/freelancer)
-* Copyright 2013-2023 Start Bootstrap
-* Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-freelancer/blob/master/LICENSE)
-*/
-//
-// Scripts
-// 
+const navigation = document.getElementById('mainNav');
+const menuButton = navigation.querySelector('.nav-toggle');
+const sectionLinks = [...navigation.querySelectorAll('.site-links a')];
+const sections = sectionLinks.map(link => document.querySelector(link.hash));
+let currentLink;
 
-window.addEventListener('DOMContentLoaded', () => {
+function closeMenu() {
+    menuButton.setAttribute('aria-expanded', 'false');
+}
 
-    // Navbar shrink function
-    const navbarShrink = function () {
-        const navbarCollapsible = document.body.querySelector('#mainNav')
-        if (!navbarCollapsible)
-            return
+menuButton.hidden = false;
+menuButton.addEventListener('click', () => {
+    const expanded = menuButton.getAttribute('aria-expanded') === 'true';
+    menuButton.setAttribute('aria-expanded', String(!expanded));
+});
 
-        if (window.scrollY === 0)
-            navbarCollapsible.classList.remove('navbar-shrink')
-        else
-            navbarCollapsible.classList.add('navbar-shrink')
+document.addEventListener('click', event => {
+    if (!navigation.contains(event.target) || event.target.closest('.site-links a, .site-mark')) {
+        closeMenu();
     }
+});
 
-    // Shrink the navbar 
-    navbarShrink()
+navigation.addEventListener('focusout', event => {
+    if (event.relatedTarget && !navigation.contains(event.relatedTarget)) closeMenu();
+});
 
-    // Shrink the navbar when page is scrolled
-    document.addEventListener('scroll', navbarShrink)
-
-    // Activate Bootstrap scrollspy on the main nav element
-    const mainNav = document.body.querySelector('#mainNav')
-
-    if (mainNav) {
-        new bootstrap.ScrollSpy(document.body, {
-            target: '#mainNav',
-            rootMargin: '0px 0px -40%',
-        })
+navigation.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menuButton.focus();
     }
+});
 
-    // Collapse responsive navbar when toggler is visible
-    const navbarToggler = document.body.querySelector('.navbar-toggler')
+function updateCurrentSection() {
+    const threshold = navigation.offsetHeight + 32;
+    const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    const index = atBottom
+        ? sections.length - 1
+        : sections.findLastIndex(section => section.getBoundingClientRect().top <= threshold);
+    const nextLink = sectionLinks[index];
 
-    const responsiveNavItems = [].slice.call(
-        document.querySelectorAll('#navbarResponsive .nav-link')
-    )
+    if (nextLink === currentLink) return;
 
-    responsiveNavItems.forEach(function (responsiveNavItem) {
-        responsiveNavItem.addEventListener('click', () => {
+    currentLink?.removeAttribute('aria-current');
+    nextLink?.setAttribute('aria-current', 'location');
+    currentLink = nextLink;
+}
 
-            if (navbarToggler && window.getComputedStyle(navbarToggler).display !== 'none')
-                navbarToggler.click()
-        })
-    })
-})
+window.addEventListener('scroll', updateCurrentSection, { passive: true });
+window.addEventListener('resize', updateCurrentSection);
+window.addEventListener('load', updateCurrentSection);
+
+new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--nav-offset', `${navigation.offsetHeight}px`);
+    updateCurrentSection();
+}).observe(navigation);
