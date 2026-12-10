@@ -483,6 +483,7 @@ a:hover { color: var(--ink); }
     color: #e8f1fb;
     font-size: 0.95rem;
     line-height: 1.45;
+    text-align: justify;
 }
 
 .cv-link {
@@ -597,6 +598,18 @@ a:hover { color: var(--ink); }
     border-top: 1px solid rgb(166 198 234 / 25%);
 }
 
+@media (width < 1000px) {
+    .cv-panel {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "media" "button";
+        gap: 1.25rem;
+    }
+
+    .cv-bio { max-width: 48ch; }
+    .cv-media { width: min(100%, 498px); justify-self: center; }
+    .cv-media img { position: static; height: auto; }
+}
+
 @media (max-width: 56rem) {
     .footer-grid { grid-template-columns: minmax(0, 1fr); }
     .footer-location, .footer-travel { text-align: center; }
@@ -682,14 +695,7 @@ a:hover { color: var(--ink); }
     .entry-actions { gap: 0.5rem; }
     .abstract-body { hyphens: auto; overflow-wrap: anywhere; }
 
-    .cv-panel {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "copy" "media" "button";
-        gap: 1.25rem;
-    }
     .cv-panel h2 { font-size: clamp(1.65rem, 7vw, 2rem); }
-    .cv-bio { display: none; }
-    .cv-media img { position: static; height: auto; }
     .footer-meta { flex-direction: column; align-items: center; text-align: center; }
 
     .hero h1 { max-width: none; font-size: clamp(2.6rem, 11vw, 3.9rem); }
